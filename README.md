@@ -3,8 +3,20 @@
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat&logo=fastapi&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=flat&logo=pytorch&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat&logo=docker&logoColor=white)
+
+## In plain words
+
+SecureOps Local reads security logs (mainly Linux SSH, also Windows, Nginx and AWS CloudTrail) and writes a short incident summary on my own laptop, using a local LLM through Ollama. Nothing leaves the machine.
+
+**Why I built it:** I wanted to see if a small local model can help with log review without making things up. LLMs are bad at counting and they sometimes invent IP addresses, so counts, IPs and usernames come from normal parsers. The model only writes the assessment, and it has to cite the log facts or the guidance it used.
+
+**What it does not do:** It is not a SIEM and it never blocks anything. A person makes the final decision.
+
+**How I built it:** I used AI coding assistants a lot. I made the design decisions, wrote the rules the code had to follow (see AGENTS.md) and tested each step. The long reference manual below was also drafted with AI.
+
+**What I learned:** Comparing three local models on 10 synthetic cases gave me tidy numbers, but with so few cases they say more about my test set than about the models. I also learned that small models often break the JSON format, so every answer needs a check before it is used.
+
+**Limits:** This is a learning prototype. It was tested on synthetic logs, not on a real company network.
 
 ---
 
